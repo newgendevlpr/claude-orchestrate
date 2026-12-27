@@ -23,7 +23,7 @@ For a short list, a plain session may cost less. This is for the long ones.
 ## Install
 
 ```
-git clone https://github.com/newgendvlpr/claude-orchestrate.git
+git clone https://github.com/newgendevlpr/claude-orchestrate.git
 cd claude-orchestrate
 ./install.sh            # copies skills/orchestrate, agents/, hooks/ into ~/.claude
 ./install.sh --force    # overwrite files that already exist and differ
