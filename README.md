@@ -29,12 +29,19 @@ cd claude-orchestrate
 ./install.sh --force    # overwrite files that already exist and differ
 ```
 
+**The skill needs its agents.** Run `install.sh` rather than copying only the skill folder:
+without the files in `agents/`, it can't send each task to the right model. If you already
+have agents with the same names, the installer stops; back yours up before using `--force`,
+which replaces them.
+
 It never edits `settings.json`. Merge `hooks/settings-snippet.json` into
 `~/.claude/settings.json` by hand:
 
 - `hooks`: the model guard (blocks an Agent call with no `model`, Haiku outside `runner`,
   and Sonnet older than 5.5) and a SessionStart hook that tells a compacted or restarted
   orchestrator to run `orch.py tick` first.
+  The guard is optional, and it applies to all your Claude Code sessions, not only this
+  skill.
 - `env.ANTHROPIC_DEFAULT_SONNET_MODEL`: the Agent tool accepts only the alias `sonnet`,
   whose meaning depends on the Claude Code version. This pins it to an exact id, Sonnet 5.6
   today; the guard accepts 5.5 or later. When a newer Sonnet comes out, change it here
